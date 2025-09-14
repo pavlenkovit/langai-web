@@ -1,0 +1,217 @@
+# Cursor Rules for LangAI Project
+
+## 📁 Component Structure & Organization
+
+### 1. Component Folder Structure
+
+- **ALWAYS** create components using the following folder structure:
+  ```
+  ComponentName/
+  ├── index.ts          # Export file
+  ├── ComponentName.tsx # Main component file
+  └── styles.module.css # Component-specific styles (if needed)
+  ```
+
+### 2. File Naming Conventions
+
+- **Component folders**: PascalCase (e.g., `UserProfile/`, `NavigationBar/`)
+- **Component files**: PascalCase matching folder name (e.g., `UserProfile.tsx`)
+- **Index files**: Always `index.ts` for clean imports
+- **Style files**: `styles.module.css` for component-specific styles
+
+### 3. Component Location Rules
+
+- **Common UI components**: Place in `src/components/` folder
+- **Page-specific components**: Place in `src/app/[page]/components/` or similar page-specific folders
+- **Feature-specific components**: Place in `src/features/[feature]/components/`
+
+## 🎨 Styling Guidelines
+
+### 1. Styling Priority
+
+1. **Tailwind CSS** - Use as the primary styling solution
+2. **CSS Modules** - Only for complex styles that can't be achieved with Tailwind
+3. **Global CSS** - Only for truly global styles (avoid when possible)
+
+### 2. Tailwind Usage Rules
+
+- **PREFER** Tailwind utility classes for all styling needs
+- Use Tailwind's responsive prefixes (`sm:`, `md:`, `lg:`, `xl:`, `2xl:`)
+- Leverage Tailwind's spacing, color, and typography scales
+- Use Tailwind's state variants (`hover:`, `focus:`, `active:`, etc.)
+
+### 3. CSS Modules Usage
+
+- **ONLY** use when Tailwind cannot achieve the desired styling
+- Examples of acceptable CSS Modules usage:
+  - Complex animations that require keyframes
+  - Custom CSS properties/variables
+  - Styles that require complex selectors not available in Tailwind
+  - Third-party component styling overrides
+
+### 4. ClassNames Library Usage
+
+- **ALWAYS** use `classnames` library for complex className combinations
+- **PREFER** `classnames` over template literals for conditional styling
+- Use for:
+  - Conditional classes based on props/state
+  - Complex className concatenations
+  - Mixing Tailwind classes with CSS Modules
+  - Clean, readable className logic
+- Import `classnames` library as `cn`
+
+### 5. Style File Organization
+
+- **Component styles**: `styles.module.css` in the component folder
+- **Global styles**: `src/app/globals.css` for app-wide styles
+- **Utility styles**: Create utility CSS files only when necessary
+
+## 📄 File Organization Rules
+
+### 1. One Component Per File
+
+- **EVERY** component file should contain only ONE component
+- **NO** multiple components in a single file
+- **NO** utility functions mixed with components (create separate utility files)
+
+### 2. Component File Structure
+
+```tsx
+// ComponentName.tsx
+import React, { FC } from "react";
+import cn from "classnames";
+import styles from "./styles.module.css";
+
+type ComponentNameProps = {
+  // Define props here
+};
+
+export const ComponentName: FC<ComponentNameProps> = ({ ...props }) => {
+  return (
+    <div
+      className={cn("tailwind-classes", {
+        [styles.customClass]: someCondition,
+      })}
+    >
+      {/* Component content */}
+    </div>
+  );
+};
+```
+
+### 3. Index File Structure
+
+```tsx
+// index.ts
+export { ComponentName } from "./ComponentName";
+export type { ComponentNameProps } from "./ComponentName";
+```
+
+## 🚀 Best Practices
+
+### 1. Import/Export Rules
+
+- Use named exports for types
+- Don't use default exports nowhere
+- Always re-export from index files for clean imports
+
+### 2. TypeScript Guidelines
+
+- **ALWAYS** define proper TypeScript type for component props
+- Use descriptive prop names and types
+- Export prop types from the component file
+
+### 3. Component Development
+
+- Start with Tailwind classes, only add CSS Modules if absolutely necessary
+- Keep components focused and single-purpose
+- Use proper semantic HTML elements
+- Follow accessibility best practices
+
+### 4. Folder Creation
+
+- When creating a new component, **ALWAYS** create the complete folder structure
+- Include all three files: `index.ts`, `ComponentName.tsx`, and `styles.module.css` (even if empty initially)
+
+## 📋 Example Implementation
+
+### Creating a Button Component:
+
+```
+src/components/Button/
+├── index.ts
+├── Button.tsx
+└── styles.module.css
+```
+
+### Button.tsx:
+
+```tsx
+import React from "react";
+import cn from "classnames";
+import styles from "./styles.module.css";
+
+type ButtonProps = {
+  variant?: "primary" | "secondary";
+  size?: "sm" | "md" | "lg";
+  disabled?: boolean;
+  onClick?: () => void;
+};
+
+export const Button: React.FC<ButtonProps> = ({
+  variant = "primary",
+  size = "md",
+  disabled = false,
+  children,
+  onClick,
+}) => {
+  return (
+    <button
+      className={cn(
+        // Base classes
+        "px-4 py-2 rounded font-medium transition-colors",
+        // Variant classes
+        {
+          "bg-blue-600 text-white hover:bg-blue-700": variant === "primary",
+          "bg-gray-200 text-gray-800 hover:bg-gray-300":
+            variant === "secondary",
+        },
+        // Size classes
+        {
+          "px-3 py-1 text-sm": size === "sm",
+          "px-6 py-3 text-lg": size === "lg",
+        },
+        // State classes
+        {
+          "opacity-50 cursor-not-allowed": disabled,
+          "hover:opacity-90": !disabled,
+        },
+        // CSS Modules classes (if needed)
+        styles.button
+      )}
+      disabled={disabled}
+      onClick={onClick}
+    >
+      {children}
+    </button>
+  );
+};
+```
+
+### index.ts:
+
+```tsx
+export { Button } from "./Button";
+export type { ButtonProps } from "./Button";
+```
+
+### styles.module.css:
+
+```css
+/* Only add styles here if Tailwind cannot achieve the desired effect */
+/* Example: Complex animations or custom CSS properties */
+```
+
+---
+
+**Remember**: These rules ensure consistency, maintainability, and scalability across the entire project. Always follow these guidelines when creating or modifying components.
