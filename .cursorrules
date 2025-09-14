@@ -212,6 +212,10 @@ export type { ButtonProps } from "./Button";
 /* Example: Complex animations or custom CSS properties */
 ```
 
+## Forms
+
+Use react-hook-form for creating any forms
+
 ---
 
 **Remember**: These rules ensure consistency, maintainability, and scalability across the entire project. Always follow these guidelines when creating or modifying components.
